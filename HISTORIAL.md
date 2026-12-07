@@ -22,8 +22,11 @@
 | 06 | 2026-12-03 12:30 | Reel 19 s (IG y FB) | Todo en un panel: web, WhatsApp, mesón, teléfono y apps, comanda impresa (procesos) | Programado en Metricool |
 | 06 | 2026-12-04 12:30 | Reel 19 s (IG y FB) | De dónde llegan los pedidos web: Instagram, Google o QR (rentabilidad) | Programado en Metricool |
 
+| H01 | 2026-12-08 12:30 | Reel animado 27 s (IG y FB) | Amonita en historias, capítulo 1: la carta del plan Free (precios tachados → carta online con QR → cambio de precio sin reimprimir → resumen semanal) | Programado en Metricool |
 > 2026-11-20: Metricool rechazó los Trial Reels ("Trial Reel Not Enough Followers"): la cuenta todavía no tiene los seguidores que pide Instagram. Se pasaron a Reel normal.
 
 > 2026-11-26: el Reel "Mesón con QR" (24-11) fue el de mejor rendimiento hasta ahora (alcance 15, 20 vistas, 31% de vistas completas); se convirtió en el carrusel del 30-11. El Reel de avisos por WhatsApp (21-11) fue el más bajo (alcance 6).
 
 > 2026-11-26: semana 06, primeros reels de 18-20 s con gancho de 3 s o menos y sin fundido inicial. El 30-11 y el 02-12 van a las 18:30 porque a las 12:30 ya hay publicación de la semana 05.
+
+> 2026-12-06: parte la serie «Amonita en historias»: reels animados que muestran el producto como una historia, desde el plan Free. Inspirada en un reel de la competencia (DeepPilot). Archivos en 2026/historias/.
