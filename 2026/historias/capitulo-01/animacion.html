@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Historia 01 · La carta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@700;800&display=block" rel="stylesheet">
+<style>
+:root{--c:#2D2D2D;--a:#D08A3A;--at:#9A581C;--g:#EEEAE5;--f:#F6F1EA;--ok:#3F8F5A;--no:#C2473A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--f)}
+body{font-family:'Hanken Grotesk',sans-serif;color:var(--c);position:relative}
+.abs{position:absolute}
+#fondo{inset:0;background:radial-gradient(ellipse 900px 1100px at 50% 52%,#FFFBF5 0%,#F3ECE2 60%,#E9DFD2 100%)}
+#escenario{left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+.esc{left:0;top:0;width:1080px;height:1920px;opacity:0}
+/* subtítulos palabra por palabra */
+#subs{left:90px;right:90px;top:250px;height:220px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:6px 18px;
+ font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:66px;line-height:1.12;letter-spacing:-1px;text-align:center}
+#subs span{display:inline-block;padding:2px 12px;border-radius:14px;transition:none}
+#subs span.on{background:var(--a);color:#fff}
+/* chips */
+.chip{display:flex;align-items:center;gap:16px;background:var(--c);color:#fff;font-weight:700;font-size:38px;padding:16px 30px 16px 16px;border-radius:999px;
+ box-shadow:0 14px 34px rgba(45,45,45,.28);white-space:nowrap;transform-origin:left center}
+.chip i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:32px;background:var(--a);color:#fff}
+.chip.mal i{background:var(--no)}.chip.bien i{background:var(--ok)}
+/* teléfono */
+.tel{width:470px;height:960px;border-radius:70px;background:var(--c);padding:18px;box-shadow:0 40px 80px rgba(45,45,45,.35)}
+.pant{width:100%;height:100%;border-radius:54px;background:#fff;overflow:hidden;position:relative}
+.isla{position:absolute;left:50%;top:16px;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:var(--c);z-index:5}
+.barra{height:110px;padding:58px 34px 0;font-weight:800;font-size:30px;display:flex;justify-content:space-between}
+.ui{position:absolute;left:0;top:0;width:100%;height:100%}
+.campo{margin:0 30px 18px;border:2px solid #D9D2C8;border-radius:18px;height:66px;padding:0 20px;display:flex;align-items:center;font-size:26px;color:#9a948c}
+.campo.lleno{color:var(--c);font-weight:600}
+.lbl{margin:0 34px 8px;font-size:22px;font-weight:600;color:#6b655e}
+.btn{margin:10px 30px;height:76px;border-radius:999px;background:var(--a);color:#fff;font-weight:800;font-size:30px;display:grid;place-items:center}
+.prod{display:flex;align-items:center;gap:20px;margin:0 26px 16px;padding:14px;border-radius:22px;background:#FBF8F4;border:2px solid #EFE8DF}
+.prod .ico{width:96px;height:96px;border-radius:18px;background:#F3E6D6;display:grid;place-items:center;flex:none}
+.prod b{font-size:28px;display:block}.prod small{font-size:24px;color:#6b655e;font-weight:600}
+.titp{padding:6px 34px 22px;font-family:'Schibsted Grotesk';font-weight:800;font-size:44px;letter-spacing:-.5px}
+</style></head>
+<body>
+<div id="fondo" class="abs"></div>
+<div id="escenario" class="abs">
+
+ <!-- 1 · gancho: la carta en papel -->
+ <div id="e_gancho" class="esc abs">
+  <div id="papel" class="abs" style="left:200px;top:560px;width:680px;height:860px;background:#FFFDF7;border-radius:10px;box-shadow:0 30px 60px rgba(60,40,20,.25);padding:60px 56px;transform:rotate(-4deg)">
+   <div style="font-family:'Schibsted Grotesk';font-weight:800;font-size:64px;text-align:center;letter-spacing:6px">CARTA</div>
+   <div style="height:4px;background:var(--c);margin:18px 120px 44px"></div>
+   <div id="lineas"></div>
+   <div id="mancha" class="abs" style="left:430px;top:600px;width:170px;height:170px;border-radius:50%;border:16px solid rgba(120,80,40,.16)"></div>
+  </div>
+ </div>
+
+ <!-- 2 · reimprimir -->
+ <div id="e_reimprimir" class="esc abs">
+  <div id="pila" class="abs" style="left:0;top:0"></div>
+  <div class="abs" style="left:250px;top:560px;width:580px;height:250px;border-radius:40px;background:var(--c);box-shadow:0 30px 60px rgba(45,45,45,.3)">
+   <div class="abs" style="left:60px;top:170px;width:460px;height:26px;border-radius:13px;background:#111"></div>
+   <div class="abs" style="left:470px;top:50px;width:36px;height:36px;border-radius:50%;background:var(--a)"></div>
+  </div>
+ </div>
+
+ <!-- 3 · crear la carta -->
+ <div id="e_crear" class="esc abs">
+  <div id="tel3" class="tel abs" style="left:305px;top:520px"><div class="pant"><div class="isla"></div>
+   <div id="t3a" class="ui">
+    <div class="barra"><span>9:41</span><span>●●●</span></div>
+    <div style="padding:10px 34px 24px;font-family:'Schibsted Grotesk';font-weight:800;font-size:40px;line-height:1.08;text-align:center">Crea la carta de tu local, gratis</div>
+    <div class="lbl">Nombre del negocio</div><div id="f1" class="campo"></div>
+    <div class="lbl">Dirección de tu carta</div><div id="f2" class="campo" style="font-size:22px"></div>
+    <div class="lbl">Correo</div><div class="campo lleno">tu@correo.cl</div>
+    <div id="b3" class="btn" style="margin-top:26px">Crear mi carta</div>
+   </div>
+   <div id="t3b" class="ui">
+    <div class="barra"><span>9:42</span><span>●●●</span></div>
+    <div class="titp">Productos</div>
+    <div id="lista3"></div>
+   </div>
+   <div id="t3c" class="ui">
+    <div class="barra"><span>9:44</span><span>●●●</span></div>
+    <div class="titp">QR de tu carta</div>
+    <div id="qr3" style="margin:10px auto 26px;width:330px;height:330px"></div>
+    <div style="text-align:center;font-size:24px;color:#6b655e;font-weight:600;margin-bottom:20px">cafe-de-la-esquina.amonita.cl</div>
+    <div id="b3c" class="btn">Descargar QR</div>
+   </div>
+  </div>
+  </div>
+  <div id="tent" class="abs" style="left:640px;top:880px;width:300px;height:400px;background:#fff;border-radius:26px;box-shadow:0 26px 50px rgba(45,45,45,.3);padding:28px;opacity:0">
+   <div style="font-weight:800;font-size:30px;text-align:center;margin-bottom:16px">Mira la carta</div>
+   <div id="qrtent" style="width:244px;height:244px"></div>
+   <div style="text-align:center;font-size:20px;color:#6b655e;margin-top:10px;font-weight:600">Escanea con tu cámara</div>
+  </div>
+ </div>
+
+ <!-- 4 · el cliente escanea -->
+ <div id="e_escanea" class="esc abs">
+  <div class="abs" style="left:-80px;top:1180px;width:1240px;height:900px;border-radius:50%;background:linear-gradient(#C99A66,#B0814F)"></div>
+  <div id="tent4" class="abs" style="left:120px;top:900px;width:300px;height:400px;background:#fff;border-radius:26px;box-shadow:0 26px 50px rgba(45,45,45,.3);padding:28px">
+   <div style="font-weight:800;font-size:30px;text-align:center;margin-bottom:16px">Mira la carta</div>
+   <div id="qrtent4" style="width:244px;height:244px"></div>
+  </div>
+  <div id="tel4" class="tel abs" style="left:470px;top:520px"><div class="pant"><div class="isla"></div>
+   <div id="t4cam" class="ui" style="background:#3a3632">
+    <div id="cam" class="abs" style="left:85px;top:300px;width:264px;height:264px"></div>
+    <div id="marco" class="abs" style="left:60px;top:275px;width:314px;height:314px;border:8px solid #fff;border-radius:30px;opacity:.9"></div>
+   </div>
+   <div id="t4carta" class="ui">
+    <div id="scroll4" class="abs" style="left:0;top:0;width:100%">
+     <div style="height:300px;background:linear-gradient(135deg,#D08A3A,#9A581C);color:#fff;padding:96px 34px 0">
+      <div style="font-family:'Schibsted Grotesk';font-weight:800;font-size:44px;line-height:1">Café de la Esquina</div>
+      <div style="font-size:24px;font-weight:600;opacity:.9;margin-top:12px">Abierto · Local de ejemplo</div>
+     </div>
+     <div style="display:flex;gap:12px;padding:22px 26px">
+      <span style="background:var(--c);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:24px">Cafés</span>
+      <span style="background:#F1EAE0;border-radius:999px;padding:10px 22px;font-weight:700;font-size:24px">Sándwiches</span>
+      <span style="background:#F1EAE0;border-radius:999px;padding:10px 22px;font-weight:700;font-size:24px">Dulces</span>
+     </div>
+     <div id="lista4"></div>
+    </div>
+   </div>
+  </div></div>
+ </div>
+
+ <!-- 5 · cambiar un precio -->
+ <div id="e_precio" class="esc abs">
+  <div id="panel5" class="abs" style="left:70px;top:600px;width:560px;height:560px;border-radius:34px;background:#fff;box-shadow:0 30px 60px rgba(45,45,45,.22);overflow:hidden">
+   <div style="height:70px;background:var(--c);color:#fff;display:flex;align-items:center;padding:0 30px;font-weight:800;font-size:28px;gap:14px"><span style="width:16px;height:16px;border-radius:50%;background:var(--a)"></span>Panel · Productos</div>
+   <div style="padding:30px">
+    <div style="display:flex;gap:22px;align-items:center;margin-bottom:30px"><div id="ico5" style="width:110px;height:110px;border-radius:20px;background:#F3E6D6;display:grid;place-items:center"></div><div style="font-weight:800;font-size:40px">Sándwich</div></div>
+    <div class="lbl" style="margin:0 0 8px">Precio</div>
+    <div id="campo5" style="border:3px solid var(--a);border-radius:18px;height:84px;display:flex;align-items:center;padding:0 24px;font-weight:800;font-size:40px">$4.900</div>
+    <div id="guardar5" class="btn" style="margin:30px 0 0">Guardar</div>
+   </div>
+  </div>
+  <div id="flecha5" class="abs" style="left:610px;top:840px;width:120px;height:12px;border-radius:6px;background:var(--a)"></div>
+  <div id="tel5" class="tel abs" style="left:700px;top:560px;width:330px;height:680px;border-radius:52px;padding:14px"><div class="pant" style="border-radius:40px">
+   <div style="height:150px;background:linear-gradient(135deg,#D08A3A,#9A581C);color:#fff;padding:60px 24px 0;font-family:'Schibsted Grotesk';font-weight:800;font-size:30px">Café de la Esquina</div>
+   <div id="lista5" style="padding-top:18px;transform:scale(.8);transform-origin:top left;width:125%"></div>
+  </div></div>
+ </div>
+
+ <!-- 6 · resumen semanal -->
+ <div id="e_resumen" class="esc abs">
+  <div id="tel6" class="tel abs" style="left:305px;top:520px"><div class="pant" style="background:linear-gradient(#EFE7DC,#E3D7C7)"><div class="isla"></div>
+   <div style="text-align:center;margin-top:120px;font-family:'Schibsted Grotesk';font-weight:700;font-size:120px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.08)">9:00</div>
+   <div style="text-align:center;font-size:28px;font-weight:600;color:#fff;margin-top:-6px">lunes</div>
+   <div id="noti6" class="abs" style="left:22px;right:22px;top:380px;background:rgba(255,255,255,.96);border-radius:34px;padding:26px;box-shadow:0 16px 40px rgba(45,45,45,.18)">
+    <div style="display:flex;gap:16px;align-items:center"><div id="logo6" style="width:58px;height:58px;border-radius:16px;background:var(--g);display:grid;place-items:center"></div>
+     <div><b style="font-size:26px">Amonita</b><div style="font-size:22px;color:#6b655e">Tu carta esta semana</div></div></div>
+    <div id="det6" style="overflow:hidden">
+     <div style="font-weight:800;font-size:26px;margin:24px 0 14px">Visitas por fuente</div>
+     <div id="barras6"></div>
+     <div style="font-size:20px;color:#9A581C;font-weight:700;margin-top:8px">Cifras de ejemplo</div>
+    </div>
+   </div>
+  </div></div>
+ </div>
+
+ <!-- 7 · cierre -->
+ <div id="e_cierre" class="esc abs">
+  <div id="sim7" class="abs" style="left:390px;top:560px;width:300px;height:256px"></div>
+  <div id="tit7" class="abs" style="left:0;right:0;top:880px;text-align:center;font-family:'Schibsted Grotesk';font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-2px">Crea tu carta<br><span style="color:var(--at)">gratis</span></div>
+  <div id="pill7" class="abs" style="left:200px;width:680px;top:1140px;height:110px;border-radius:999px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:50px">cuenta.amonita.cl</div>
+  <div id="cap7" class="abs" style="left:0;right:0;top:1300px;text-align:center;font-weight:700;font-size:32px;color:#6b655e;letter-spacing:1px">CAPÍTULO 1 · LA CARTA</div>
+ </div>
+
+</div>
+<div id="chips" class="abs" style="inset:0"></div>
+<div id="subs" class="abs"></div>
+
+<script>
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);                  // ease out
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// ---------- dibujos ----------
+const ICO = {
+ cafe: `<svg viewBox="0 0 100 100" width="70%"><path d="M22 38h46v18a23 23 0 0 1-46 0z" fill="#fff" stroke="#2D2D2D" stroke-width="5"/><path d="M68 44h6a9 9 0 0 1 0 18h-7" fill="none" stroke="#2D2D2D" stroke-width="5"/><ellipse cx="45" cy="38" rx="21" ry="5" fill="#7A4A22"/><path d="M38 14c-4 6 4 9 0 16M52 14c-4 6 4 9 0 16" stroke="#D08A3A" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ sand: `<svg viewBox="0 0 100 100" width="74%"><path d="M12 70 50 22 88 70z" fill="#F2D29B" stroke="#2D2D2D" stroke-width="5" stroke-linejoin="round"/><path d="M20 62h60" stroke="#5E9B4F" stroke-width="8" stroke-linecap="round"/><path d="M24 70h52" stroke="#C2473A" stroke-width="7" stroke-linecap="round"/><path d="M12 78h76" stroke="#2D2D2D" stroke-width="5" stroke-linecap="round"/></svg>`,
+ jugo: `<svg viewBox="0 0 100 100" width="62%"><path d="M28 24h44l-6 62H34z" fill="#fff" stroke="#2D2D2D" stroke-width="5" stroke-linejoin="round"/><path d="M31 44h38l-4 40H35z" fill="#F0A03A"/><path d="M56 24 66 8" stroke="#2D2D2D" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="28" r="10" fill="#F6C34A" stroke="#2D2D2D" stroke-width="4"/></svg>`,
+ kuchen: `<svg viewBox="0 0 100 100" width="74%"><path d="M14 66 70 30l16 36z" fill="#F6E3B8" stroke="#2D2D2D" stroke-width="5" stroke-linejoin="round"/><path d="M14 66h72v14H14z" fill="#E9B872" stroke="#2D2D2D" stroke-width="5" stroke-linejoin="round"/><circle cx="58" cy="44" r="6" fill="#C2473A"/><circle cx="44" cy="54" r="6" fill="#C2473A"/></svg>`,
+ impr: `<svg viewBox="0 0 24 24" width="30"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+ foto: `<svg viewBox="0 0 24 24" width="30"><path d="M4 7h4l2-3h4l2 3h4v13H4z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>`,
+ qr: `<svg viewBox="0 0 24 24" width="28"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3z" fill="none" stroke="#fff" stroke-width="2.2"/></svg>`,
+ ok: `<svg viewBox="0 0 24 24" width="30"><path d="M5 12.5 10 17 19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ x: `<svg viewBox="0 0 24 24" width="28"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+ cal: `<svg viewBox="0 0 24 24" width="28"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" fill="none" stroke="#fff" stroke-width="2.2"/></svg>`,
+};
+const SIMBOLO = `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="403.25 118.25 238.25 203.50">
+<path fill-rule="nonzero" fill="#2D2D2D" fill-opacity="1" d="M 551.203125 261.046875 C 557.121094 267.835938 567.90625 281.683594 569.742188 294.257812 C 569.929688 295.542969 571.609375 295.917969 572.25 294.785156 C 575.59375 288.886719 579.488281 274.703125 558.996094 253.847656 C 557.152344 251.972656 554.191406 251.757812 552.074219 253.3125 C 549.582031 255.148438 549.171875 258.710938 551.203125 261.046875 M 519.90625 239.96875 C 519.949219 239.988281 520.007812 240.015625 519.90625 239.96875 M 521.46875 242.679688 C 521.46875 242.691406 521.488281 242.464844 521.46875 242.679688 M 524.476562 243.246094 C 524.488281 243.207031 524.476562 243.183594 524.476562 243.246094 C 524.476562 243.246094 524.476562 243.222656 524.476562 243.246094 M 526.828125 241.234375 C 526.902344 241.3125 526.882812 241.234375 526.828125 241.234375 C 526.847656 241.257812 526.847656 241.234375 526.828125 241.234375 M 498.40625 309.367188 C 498.472656 309.324219 498.519531 309.253906 498.585938 309.1875 C 500.078125 307.378906 500.824219 306.453125 501.117188 306.089844 C 501.027344 306.179688 500.914062 306.292969 500.800781 306.429688 C 509.082031 295.824219 515.15625 284.539062 519.125 272.328125 C 520.6875 267.519531 518.054688 262.421875 513.289062 260.726562 C 513.234375 260.707031 513.179688 260.6875 513.125 260.667969 C 510.53125 259.730469 507.664062 259.90625 505.28125 261.296875 C 483.21875 274.175781 456.804688 278.75 431.226562 276.238281 C 428.308594 275.949219 426.527344 279.308594 428.394531 281.570312 C 437.597656 292.734375 449.28125 301.863281 462.328125 308.078125 C 469.132812 311.3125 476.90625 314.476562 484.414062 315.515625 C 492.730469 316.691406 492.730469 315.5625 498.40625 309.367188 M 559.871094 298.742188 C 562.484375 290.34375 552.964844 274.0625 545.964844 263.636719 C 543.589844 260.097656 539.132812 258.851562 535.136719 260.328125 C 534.925781 260.40625 534.710938 260.480469 534.484375 260.550781 C 531.292969 261.542969 529.003906 264.320312 528.457031 267.617188 C 525.46875 285.730469 517.859375 303.167969 506.632812 317.574219 C 519.066406 317.324219 555.597656 312.578125 559.871094 298.742188 M 465.964844 264.8125 C 465.898438 264.835938 465.832031 264.835938 465.761719 264.835938 C 466.800781 264.789062 471.257812 264.5625 473.019531 264.449219 C 472.003906 264.496094 469.832031 264.609375 465.988281 264.8125 C 476.742188 264.21875 487.167969 261.394531 496.988281 257.089844 C 500.953125 255.351562 503.085938 250.996094 502.183594 246.765625 L 502.148438 246.613281 C 501.492188 243.546875 499.292969 241.035156 496.332031 240.011719 C 467.332031 229.980469 443.824219 207.304688 428.738281 180.402344 C 426.921875 177.160156 422.242188 177.050781 420.449219 180.300781 C 414.902344 190.351562 409.964844 201.101562 408.480469 212.480469 C 404.007812 246.769531 413.804688 256.332031 424.039062 259.976562 C 428.476562 261.554688 432.816406 262.929688 435.675781 263.410156 C 442.886719 264.609375 450.121094 265.195312 457.445312 265.128906 C 459.34375 265.105469 465.535156 264.8125 465.964844 264.8125 M 448.605469 187.183594 C 448.425781 186.84375 448.265625 186.597656 448.175781 186.414062 C 448.128906 186.371094 448.105469 186.324219 448.085938 186.300781 C 448.21875 186.527344 448.402344 186.84375 448.605469 187.183594 M 505.949219 229.792969 C 505.828125 229.941406 505.707031 230.089844 505.589844 230.242188 C 503.550781 232.839844 500.007812 233.765625 497.019531 232.367188 C 477.597656 223.261719 461.683594 208.273438 450.097656 189.671875 C 450.050781 189.601562 450.007812 189.535156 449.960938 189.445312 C 449.871094 189.332031 449.804688 189.21875 449.734375 189.082031 C 449.621094 188.878906 449.484375 188.652344 449.351562 188.425781 C 449.304688 188.359375 449.261719 188.292969 449.214844 188.222656 C 449.191406 188.199219 449.191406 188.199219 449.191406 188.179688 C 445.234375 182.617188 437.324219 169.234375 437.144531 162.589844 C 436.917969 154.972656 441.6875 152.304688 448.46875 146.742188 C 463.429688 134.457031 481.355469 126.113281 500.316406 122.535156 C 505.042969 121.644531 508.960938 126.261719 507.316406 130.777344 C 496.566406 160.273438 494.960938 193.574219 507.199219 222.402344 C 508.257812 224.894531 507.675781 227.710938 505.949219 229.792969 M 546.730469 233.136719 C 575.234375 229.886719 604.324219 239.152344 628.222656 256.429688 C 631.25 258.617188 635.578125 256.921875 636.117188 253.222656 C 639.109375 232.691406 636.480469 211.464844 628.636719 192.226562 C 627.726562 190.011719 625.019531 185.179688 622.246094 180.414062 C 618.007812 173.128906 609.09375 170.039062 601.273438 173.183594 C 580.863281 181.390625 543.726562 198.488281 534.679688 217.324219 C 532.777344 221.277344 533.621094 226.007812 536.550781 229.273438 C 539.117188 232.136719 542.910156 233.570312 546.730469 233.136719 M 519.78125 222.769531 C 521.917969 222.566406 523.746094 221.214844 524.648438 219.269531 C 538.101562 190.308594 564.75 169.28125 594.554688 157.996094 C 598.558594 156.480469 599.859375 151.375 596.878906 148.304688 C 583.539062 134.5625 564.652344 127.699219 549.121094 124.273438 C 533.769531 120.890625 518.703125 130.945312 515.773438 146.390625 C 511.597656 168.40625 507.574219 199.566406 513.359375 218.558594 C 514.1875 221.28125 516.808594 223.050781 519.644531 222.78125 Z M 527.316406 123.503906 C 527.316406 123.570312 527.273438 123.617188 527.25 123.660156 C 527.25 123.617188 527.273438 123.570312 527.296875 123.527344 C 527.316406 123.527344 527.316406 123.503906 527.316406 123.503906 "></path>
+</svg>`;
+function qrSvg(sem) {
+ let r = sem, rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280, s = '';
+ const N = 25, fin = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#2D2D2D"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#2D2D2D"/>`;
+ for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+  const enFin = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+  if (!enFin && rnd() > .52) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#2D2D2D"/>`;
+ }
+ return `<svg viewBox="-1 -1 27 27" width="100%" height="100%" shape-rendering="crispEdges"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/>${s}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`;
+}
+const PRODUCTOS = [['cafe', 'Café de grano', '$2.500'], ['sand', 'Sándwich', '$4.900'], ['jugo', 'Jugo natural', '$2.900'], ['kuchen', 'Kuchen de frambuesa', '$3.200']];
+const prodHtml = (p, id) => `<div class="prod" ${id ? `id="${id}"` : ''}><div class="ico">${ICO[p[0]]}</div><div><b>${p[1]}</b><small class="precio">${p[2]}</small></div></div>`;
+
+// ---------- armado ----------
+function armar() {
+ const L = [['Café de grano', '$2.500', '$2.800'], ['Sándwich', '$4.900', '$5.300'], ['Jugo natural', '$2.900', null], ['Kuchen', '$3.200', '$3.500'], ['Té', '$1.800', null]];
+ $('lineas').innerHTML = L.map((l, i) => `<div style="display:flex;align-items:baseline;font-size:40px;font-weight:600;margin-bottom:34px;position:relative">
+  <span>${l[0]}</span><span style="flex:1;border-bottom:4px dotted #bdb4a8;margin:0 14px"></span>
+  <span style="position:relative">${l[1]}${l[2] ? `<span id="raya${i}" style="position:absolute;left:-6px;top:52%;height:6px;width:0;background:#C2473A;border-radius:3px;transform:rotate(-6deg)"></span>` : ''}</span>
+  ${l[2] ? `<span id="nuevo${i}" style="position:absolute;right:-40px;top:-62px;font-family:Caveat;font-size:58px;color:#2456A6;transform:rotate(-8deg);opacity:0">${l[2]}</span>` : ''}</div>`).join('');
+ $('lista3').innerHTML = PRODUCTOS.map((p, i) => prodHtml(p, 'p3_' + i)).join('');
+ $('lista4').innerHTML = PRODUCTOS.concat([['cafe', 'Cortado', '$2.300'], ['kuchen', 'Brownie', '$2.200']]).map(p => prodHtml(p)).join('');
+ $('lista5').innerHTML = PRODUCTOS.slice(0, 3).map((p, i) => prodHtml(p, 'p5_' + i)).join('');
+ $('ico5').innerHTML = ICO.sand;
+ $('qr3').innerHTML = qrSvg(7); $('qrtent').innerHTML = qrSvg(7); $('qrtent4').innerHTML = qrSvg(7); $('cam').innerHTML = qrSvg(7);
+ $('sim7').innerHTML = SIMBOLO; $('logo6').innerHTML = SIMBOLO.replace('<svg', '<svg width="40" height="34"');
+ const B = [['QR de la carta', 64, 1], ['Instagram', 21, .33], ['Google', 9, .14]];
+ $('barras6').innerHTML = B.map((b, i) => `<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;font-size:22px;font-weight:600"><span style="width:170px">${b[0]}</span><span style="flex:1;height:26px;background:#F1EAE0;border-radius:13px;overflow:hidden"><span id="bar${i}" data-w="${b[2]}" style="display:block;height:100%;width:0;background:${i ? '#C9A47C' : 'var(--a)'};border-radius:13px"></span></span><b id="num${i}" data-n="${b[1]}" style="width:44px;text-align:right">0</b></div>`).join('');
+ // pila de cartas impresas
+ $('pila').innerHTML = [0, 1, 2, 3, 4].map(i => `<div id="hoja${i}" class="abs" style="left:330px;top:740px;width:420px;height:540px;background:#FFFDF7;border-radius:8px;box-shadow:0 14px 30px rgba(60,40,20,.2);padding:40px;opacity:0">
+   <div style="font-family:'Schibsted Grotesk';font-weight:800;font-size:40px;text-align:center;letter-spacing:4px">CARTA</div>
+   <div style="text-align:center;font-family:Caveat;font-size:44px;color:#2456A6;margin-top:6px">v${i + 2}</div>
+   ${[1, 2, 3, 4, 5].map(() => '<div style="height:12px;background:#E5DED4;border-radius:6px;margin:26px 0"></div>').join('')}</div>`).join('');
+}
+
+// ---------- chips ----------
+const CHIPS = [];
+function chip(id, html, icono, clase, x, y, desde, hasta) {
+ const d = document.createElement('div');
+ d.className = 'chip abs ' + (clase || ''); d.id = id; d.style.left = x + 'px'; d.style.top = y + 'px';
+ d.innerHTML = `<i>${ICO[icono]}</i><span>${html}</span>`; $('chips').appendChild(d);
+ CHIPS.push({ d, desde, hasta });
+}
+
+// ---------- subtítulos ----------
+let PAL = [];  // {w, a, z, seg}
+function prepararSubs(T, H) {
+ PAL = [];
+ T.escenas.forEach((e, k) => {
+  const txt = (H.escenas[k].subtitulo || H.escenas[k].voz).split(/\s+/);
+  let idx = 0;
+  e.subs.forEach((s, si) => {
+   const n = s[2].split(/\s+/).length, ws = txt.slice(idx, idx + n); idx += n;
+   const tot = ws.reduce((a, w) => a + w.length + 1, 0); let t = s[0];
+   ws.forEach(w => { const d = (s[1] - s[0]) * (w.length + 1) / tot; PAL.push({ w, a: t, z: t + d, seg: k + '_' + si }); t += d; });
+  });
+  if (idx < txt.length) txt.slice(idx).forEach(w => PAL.push({ w, a: e.subs.at(-1)[1], z: e.subs.at(-1)[1] + .2, seg: k + '_' + (e.subs.length - 1) }));
+ });
+}
+let segPrevio = null;
+function subs(t) {
+ let act = PAL.filter(p => p.a <= t + .04).at(-1);
+ if (t < .3) act = PAL[0];
+ if (!act) { $('subs').innerHTML = ''; return; }
+ const del = PAL.filter(p => p.seg === act.seg), esc = T.escenas[+act.seg.split('_')[0]];
+ if (t > esc.ini + esc.dur - .05) { $('subs').innerHTML = ''; return; }
+ // la primera frase del gancho se ve completa desde el primer cuadro (tiene que funcionar sin sonido)
+ const visibles = act.seg === '0_0' ? del : del.filter(p => p.a <= t + .04);
+ $('subs').innerHTML = visibles.map(p => `<span class="${p === act ? 'on' : ''}">${p.w}</span>`).join('');
+}
+
+// ---------- escenas ----------
+let T, H;
+const E = id => T.escenas.find(e => e.id === id);
+function visible(el, e, t, entra = true) {
+ const a = e.ini, z = e.ini + e.dur;
+ let o = 1, y = 0, s = 1;
+ if (entra) { const p = eo(prog(t, a - .02, a + .32)); o = p; y = (1 - p) * 80; s = .96 + .04 * p; }
+ const q = prog(t, z - .22, z); o *= 1 - q; s *= 1 + .04 * q;
+ el.style.opacity = (t < a - .05 || t > z) ? 0 : o;
+ el.style.transform = `translateY(${y}px) scale(${s})`;
+}
+
+function render(t) {
+ window.__t = t;
+ // cámara: un empuje lento y continuo para que nunca quede quieta
+ $('escenario').style.transform = `scale(${1 + .015 * Math.sin(t * .9)})`;
+
+ // 1 · gancho
+ let e = E('gancho'), u = t - e.ini; visible($('e_gancho'), e, t, false);
+ $('papel').style.transform = `rotate(${-4 + 1.5 * eo(prog(u, 0, 2.5))}deg) scale(${1 + .08 * eo(prog(u, 0, 2.6))})`;
+ [[0, -1, 0], [1, .5, 1.1], [3, -1, 0]].forEach(([i, a, b]) => {
+  const p = a < 0 ? 1 : eo(prog(u, a, a + .35));
+  $('raya' + i).style.width = (p * 118) + '%';
+  $('nuevo' + i).style.opacity = a < 0 ? 1 : prog(u, b, b + .25);
+  $('nuevo' + i).style.transform = `rotate(-8deg) scale(${a < 0 ? 1 : .8 + .2 * back(prog(u, b, b + .35))})`;
+ });
+
+ // 2 · reimprimir
+ e = E('reimprimir'); u = t - e.ini; visible($('e_reimprimir'), e, t);
+ for (let i = 0; i < 5; i++) {
+  const a = .15 + i * .42, p = eo(prog(u, a, a + .5)), h = $('hoja' + i);
+  h.style.opacity = u > a ? 1 : 0;
+  h.style.transform = `translate(${(i - 2) * 16 * p}px, ${lerp(-260, 120 + i * 18, p)}px) rotate(${(i % 2 ? 1 : -1) * (2 + i) * p}deg) scale(${lerp(.8, 1, p)})`;
+ }
+
+ // 3 · crear
+ e = E('crear'); u = t - e.ini; visible($('e_crear'), e, t);
+ $('tel3').style.transform = `translateY(${(1 - eo(prog(u, 0, .45))) * 500}px) translateX(${-170 * eio(prog(u, 3.0, 3.6))}px)`;
+ const nombre = 'Café de la Esquina', n1 = Math.round(nombre.length * prog(u, .25, .8));
+ $('f1').textContent = n1 ? nombre.slice(0, n1) : 'Nombre del negocio'; $('f1').className = 'campo' + (n1 ? ' lleno' : '');
+ $('f2').textContent = u > .8 ? 'cafe-de-la-esquina.amonita.cl' : 'mi-local.amonita.cl'; $('f2').className = 'campo' + (u > .8 ? ' lleno' : '');
+ $('b3').style.transform = `scale(${u > 1 && u < 1.15 ? .94 : 1})`;
+ $('t3a').style.opacity = 1 - prog(u, 1.15, 1.3);
+ $('t3b').style.opacity = prog(u, 1.15, 1.3) * (1 - prog(u, 2.45, 2.6));
+ PRODUCTOS.forEach((p, i) => { const q = back(prog(u, 1.3 + i * .22, 1.6 + i * .22)); $('p3_' + i).style.opacity = prog(u, 1.3 + i * .22, 1.45 + i * .22); $('p3_' + i).style.transform = `translateX(${(1 - q) * 80}px) scale(${.9 + .1 * q})`; });
+ $('t3c').style.opacity = prog(u, 2.45, 2.6);
+ $('b3c').style.transform = `scale(${u > 2.95 && u < 3.1 ? .94 : 1})`;
+ const v = eio(prog(u, 3.05, 3.75));
+ $('tent').style.opacity = prog(u, 3.05, 3.2);
+ $('tent').style.transform = `translate(${lerp(-170, 60, v)}px, ${lerp(-190, -40, v)}px) scale(${lerp(.45, 1.05, v)}) rotate(${lerp(0, 4, v)}deg)`;
+
+ // 4 · escanea
+ e = E('escanea'); u = t - e.ini; visible($('e_escanea'), e, t);
+ const sube = eo(prog(u, 0, .5));
+ $('tel4').style.transform = `translate(${(1 - sube) * 300}px, ${(1 - sube) * 500}px) rotate(${lerp(14, -4, sube) + 4 * eio(prog(u, 1.2, 1.7))}deg)`;
+ $('cam').style.transform = `scale(${1 + .12 * eio(prog(u, .4, 1.1))})`;
+ $('marco').style.borderColor = u > 1.05 ? '#3F8F5A' : '#fff';
+ $('t4carta').style.opacity = prog(u, 1.2, 1.4);
+ $('t4cam').style.opacity = 1 - prog(u, 1.3, 1.45);
+ $('scroll4').style.transform = `translateY(${-300 * eio(prog(u, 2.4, 3.9))}px)`;
+
+ // 5 · cambiar un precio
+ e = E('precio'); u = t - e.ini; visible($('e_precio'), e, t);
+ const viejo = '$4.900', nuevo = '$5.300';
+ let campo = viejo;
+ if (u > .55) campo = '$' + '5.300'.slice(0, Math.round(5 * prog(u, .55, 1.2)));
+ if (u > .4 && u <= .55) campo = '$';
+ $('campo5').textContent = campo + (u > .4 && u < 1.3 && (u * 3 % 1) < .5 ? '|' : '');
+ $('guardar5').style.transform = `scale(${u > 1.45 && u < 1.6 ? .94 : 1})`;
+ $('guardar5').style.background = u > 1.6 ? '#3F8F5A' : '';
+ $('guardar5').textContent = u > 1.6 ? 'Guardado' : 'Guardar';
+ const f = prog(u, 1.6, 1.95);
+ $('flecha5').style.transform = `scaleX(${f})`; $('flecha5').style.transformOrigin = 'left';
+ $('flecha5').style.opacity = 1 - prog(u, 2.3, 2.6);
+ const pr = $('p5_1');
+ pr.querySelector('.precio').textContent = u > 1.95 ? nuevo : viejo;
+ const brillo = Math.max(0, 1 - Math.abs(u - 2.2) / .5);
+ pr.style.boxShadow = `0 0 0 ${6 * brillo}px rgba(208,138,58,${.9 * brillo})`;
+ pr.style.transform = `scale(${1 + .06 * brillo})`;
+
+ // 6 · resumen
+ e = E('resumen'); u = t - e.ini; visible($('e_resumen'), e, t);
+ const nb = back(prog(u, .25, .7));
+ $('noti6').style.transform = `translateY(${(1 - nb) * -260}px)`; $('noti6').style.opacity = prog(u, .25, .4);
+ $('det6').style.maxHeight = (eio(prog(u, 1.0, 1.5)) * 400) + 'px';
+ [0, 1, 2].forEach(i => { const q = eo(prog(u, 1.4 + i * .2, 2.2 + i * .2)), b = $('bar' + i), nn = $('num' + i);
+  b.style.width = (q * b.dataset.w * 100) + '%'; nn.textContent = Math.round(q * nn.dataset.n); });
+
+ // 7 · cierre
+ e = E('cierre'); u = t - e.ini; visible($('e_cierre'), e, t);
+ $('e_cierre').style.opacity = t >= e.ini - .05 ? eo(prog(t, e.ini - .02, e.ini + .32)) : 0;
+ const s7 = back(prog(u, 0, .5));
+ $('sim7').style.transform = `scale(${s7}) rotate(${(1 - s7) * -40}deg)`;
+ $('tit7').style.opacity = prog(u, .25, .5); $('tit7').style.transform = `translateY(${(1 - eo(prog(u, .25, .6))) * 40}px)`;
+ $('pill7').style.transform = `scale(${back(prog(u, .55, 1.0))}) scale(${u > 2.2 && u < 2.4 ? .96 : 1})`;
+ $('cap7').style.opacity = prog(u, 1.0, 1.3);
+
+ // chips
+ CHIPS.forEach(c => { const p = back(prog(t, c.desde, c.desde + .35)), q = prog(t, c.hasta - .2, c.hasta);
+  c.d.style.opacity = t < c.desde ? 0 : (1 - q) * prog(t, c.desde, c.desde + .12);
+  c.d.style.transform = `scale(${lerp(.6, 1, p) * (1 - .2 * q)})`; });
+
+ subs(t);
+}
+
+function init(tiempos, historia) {
+ T = tiempos; H = historia; armar(); prepararSubs(T, H);
+ const g = E('gancho'), r = E('reimprimir'), c = E('crear'), s = E('escanea'), p = E('precio'), q = E('resumen');
+ chip('c1', 'Precio desactualizado', 'x', 'mal', 160, 1440, g.ini + 1.4, g.ini + g.dur);
+ chip('c2', 'Imprimir otra vez', 'impr', '', 300, 1440, r.ini + .5, r.ini + r.dur);
+ chip('c3', 'Con fotos', 'foto', '', 120, 1240, c.ini + 1.75, c.ini + 2.9);
+ chip('c4', 'QR de tu carta', 'qr', '', 110, 1400, c.ini + 3.2, c.ini + c.dur);
+ chip('c5', 'Sin instalar nada', 'ok', 'bien', 110, 760, s.ini + 2.3, s.ini + s.dur);
+ chip('c6', 'Sin reimprimir', 'ok', 'bien', 330, 1300, p.ini + 2.0, p.ini + p.dur);
+ chip('c7', 'Cada semana', 'cal', '', 120, 1400, q.ini + .9, q.ini + q.dur);
+ render(0);
+ return true;
+}
+</script>
+</body></html>

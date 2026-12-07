@@ -1,0 +1,38 @@
+{
+  "nombre": "historia01_carta_free",
+  "serie": "Amonita en historias · capítulo 1: la carta (plan Free)",
+  "voz": "es-CL-CatalinaNeural-Female",
+  "velocidad": 1.05,
+  "escenas": [
+    {
+      "id": "gancho",
+      "voz": "¿Tu carta tiene precios tachados?"
+    },
+    {
+      "id": "reimprimir",
+      "voz": "Cada cambio es reimprimir."
+    },
+    {
+      "id": "crear",
+      "voz": "En Amonita la creas gratis, con fotos, y descargas tu QR."
+    },
+    {
+      "id": "escanea",
+      "voz": "Tu cliente escanea y la ve en su celular, sin instalar nada."
+    },
+    {
+      "id": "precio",
+      "voz": "¿Subiste un precio? Lo cambias y listo."
+    },
+    {
+      "id": "resumen",
+      "voz": "Y cada semana sabes cuántas veces la escanearon."
+    },
+    {
+      "id": "cierre",
+      "min": 3.2,
+      "voz": "Crea tu carta gratis en cuenta punto amonita punto cl.",
+      "subtitulo": "Crea tu carta gratis en cuenta.amonita.cl"
+    }
+  ]
+}
