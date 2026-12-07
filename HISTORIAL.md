@@ -23,6 +23,8 @@
 | 06 | 2026-12-04 12:30 | Reel 19 s (IG y FB) | De dónde llegan los pedidos web: Instagram, Google o QR (rentabilidad) | Programado en Metricool |
 
 | H01 | 2026-12-08 12:30 | Reel animado 27 s (IG y FB) | Amonita en historias, capítulo 1: la carta del plan Free (precios tachados → carta online con QR → cambio de precio sin reimprimir → resumen semanal) | Programado en Metricool |
+| H02 | 2026-12-10 12:30 | Reel animado 25 s (IG y FB) | Amonita en historias, capítulo 2: pedir sin fila (QR del mesón: pide y paga en el celular, comanda impresa, aviso de listo) | Programado en Metricool |
+| H03 | 2026-12-12 12:30 | Reel animado 27 s (IG y FB) | Amonita en historias, capítulo 3: la mesa (QR por mesa con nombre, ronda con nombre en cocina, salón en vivo, cada uno paga lo suyo con propina) | Programado en Metricool |
 > 2026-11-20: Metricool rechazó los Trial Reels ("Trial Reel Not Enough Followers"): la cuenta todavía no tiene los seguidores que pide Instagram. Se pasaron a Reel normal.
 
 > 2026-11-26: el Reel "Mesón con QR" (24-11) fue el de mejor rendimiento hasta ahora (alcance 15, 20 vistas, 31% de vistas completas); se convirtió en el carrusel del 30-11. El Reel de avisos por WhatsApp (21-11) fue el más bajo (alcance 6).
