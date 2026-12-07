@@ -1,0 +1,38 @@
+{
+  "nombre": "historia02_pedir_sin_fila",
+  "serie": "Amonita en historias · capítulo 2: pedir sin fila (plan Local, QR de mostrador)",
+  "voz": "es-CL-CatalinaNeural-Female",
+  "velocidad": 1.05,
+  "escenas": [
+    {
+      "id": "gancho",
+      "voz": "Hora de almuerzo, y la fila no avanza."
+    },
+    {
+      "id": "problema",
+      "voz": "Y el que ve la fila desde afuera, se va."
+    },
+    {
+      "id": "qr",
+      "voz": "Ahora el QR del mesón también toma el pedido."
+    },
+    {
+      "id": "pide",
+      "voz": "Tu cliente elige y paga en su celular."
+    },
+    {
+      "id": "cocina",
+      "voz": "La comanda sale impresa en la cocina."
+    },
+    {
+      "id": "listo",
+      "voz": "Y cuando está listo, su pantalla le avisa que lo retire."
+    },
+    {
+      "id": "cierre",
+      "min": 3.4,
+      "voz": "Agenda una demo en amonita punto cl barra locales.",
+      "subtitulo": "Agenda una demo en amonita.cl/locales"
+    }
+  ]
+}

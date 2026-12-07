@@ -1,0 +1,38 @@
+{
+  "nombre": "historia03_la_mesa",
+  "serie": "Amonita en historias · capítulo 3: la mesa (servicio Mesas)",
+  "voz": "es-CL-CatalinaNeural-Female",
+  "velocidad": 1.05,
+  "escenas": [
+    {
+      "id": "gancho",
+      "voz": "¿Cuánto espera una mesa para pedir otra ronda?"
+    },
+    {
+      "id": "problema",
+      "voz": "Y al final, la cuenta se divide a mano."
+    },
+    {
+      "id": "escanea",
+      "voz": "Con Mesas, cada uno escanea el QR, entra con su nombre y pide."
+    },
+    {
+      "id": "ronda",
+      "voz": "La ronda llega a cocina con el nombre de quien pidió."
+    },
+    {
+      "id": "salon",
+      "voz": "El garzón ve qué mesa lo necesita."
+    },
+    {
+      "id": "paga",
+      "voz": "Y cada uno paga lo suyo, con propina."
+    },
+    {
+      "id": "cierre",
+      "min": 3.4,
+      "voz": "Agenda una demo en amonita punto cl barra locales.",
+      "subtitulo": "Agenda una demo en amonita.cl/locales"
+    }
+  ]
+}
