@@ -1,0 +1,30 @@
+{
+ "post1": {
+  "html": "<h1 class=m>Antes de planificar 2027, mira tu 2026.</h1><div class=bar></div><p>Tres preguntas para cerrar el año con datos y no a ojo:</p><ol style='margin-top:44px'><li><span>1</span>¿Qué se vendió más, y qué casi nada?</li><li><span>2</span>¿En qué momento del día se trabó la operación?</li><li><span>3</span>Si pudieras cambiar una sola cosa, ¿cuál sería?</li></ol>",
+  "foot": "<span>Primera conversación sin costo</span><span>amonita.cl</span>"
+ },
+ "post2_1": {
+  "html": "<h1>Una mesa que espera es una ronda que no se vende.</h1><div class=bar></div><p>4 momentos donde se pierde tiempo en el salón. →</p>",
+  "foot": "<span>Guía para locales</span><span>1/5</span>"
+ },
+ "post2_2": {
+  "html": "<h1 class=m><span class=k>1.</span> Al sentarse: la carta.</h1><div class=bar></div><p>Si la carta tarda en llegar a la mesa, el pedido también. Que esté a la vista apenas se sientan, impresa o con un QR.</p>",
+  "foot": "<span>Guía para locales</span><span>2/5</span>"
+ },
+ "post2_3": {
+  "html": "<h1 class=m><span class=k>2.</span> La segunda ronda.</h1><div class=bar></div><p>Vaso vacío y nadie mirando la mesa: la ronda no se pide. Pasar a tiempo vale más que insistir.</p>",
+  "foot": "<span>Guía para locales</span><span>3/5</span>"
+ },
+ "post2_4": {
+  "html": "<h1 class=m><span class=k>3.</span> El plato listo en el pase.</h1><p style='margin-top:30px'>Si nadie sabe que está listo, se enfría ahí.</p><h1 class=m style='margin-top:70px'><span class=k>4.</span> La cuenta.</h1><p style='margin-top:30px'>Dividir a mano entre seis toma su tiempo.</p>",
+  "foot": "<span>Guía para locales</span><span>4/5</span>"
+ },
+ "post2_5": {
+  "html": "<h1 class=m>Con un QR en cada mesa, cada uno pide con su nombre y paga lo suyo.</h1><div class=bar></div><p>La ronda llega a cocina y el garzón ve qué mesa lo necesita.</p><div class=pill>amonita.cl/locales</div>",
+  "foot": "<span>Amonita para locales</span><span>5/5</span>"
+ },
+ "post3": {
+  "html": "<h1 class=m>¿A dónde manda el link de tu bio?</h1><div class=bar></div><p>Si manda a una app de delivery, cada pedido que te llega desde tu Instagram <b>paga comisión.</b></p><ol style='margin-top:44px'><li><span>→</span>Tu tienda, con tu marca y tu carta.</li><li><span>→</span>Delivery y retiro, directo a cocina.</li><li><span>→</span>Sin comisión por pedido.</li></ol>",
+  "foot": "<span>Amonita para locales</span><span>amonita.cl/locales</span>"
+ }
+}
