@@ -21,6 +21,9 @@
 | 06 | 2026-12-02 18:30 | Reel 20 s (IG y FB) | Cliente molesto: encuesta de 30 s y aviso para escribirle el mismo día (satisfacción) | Programado en Metricool |
 | 06 | 2026-12-03 12:30 | Reel 19 s (IG y FB) | Todo en un panel: web, WhatsApp, mesón, teléfono y apps, comanda impresa (procesos) | Programado en Metricool |
 | 06 | 2026-12-04 12:30 | Reel 19 s (IG y FB) | De dónde llegan los pedidos web: Instagram, Google o QR (rentabilidad) | Programado en Metricool |
+| 07 | 2026-12-11 12:30 | Imagen (IG y FB) | Método: antes de planificar 2027, mira tu 2026 (3 preguntas para cerrar el año con datos) | Programado en Metricool (automático) |
+| 07 | 2026-12-14 12:30 | Carrusel 5 (IG y FB) | La mesa que espera: 4 momentos donde se pierde tiempo en el salón (educativo; viene de los reels de mesas, 2.º mejor alcance) | Programado en Metricool (automático) |
+| 07 | 2026-12-16 12:30 | Imagen (IG y FB) | ¿A dónde manda el link de tu bio? App con comisión vs. tienda propia (Amonita para locales) | Programado en Metricool (automático) |
 
 | H01 | 2026-12-08 12:30 | Reel animado 27 s (IG y FB) | Amonita en historias, capítulo 1: la carta del plan Free (precios tachados → carta online con QR → cambio de precio sin reimprimir → resumen semanal) | Programado en Metricool |
 | H02 | 2026-12-10 12:30 | Reel animado 25 s (IG y FB) | Amonita en historias, capítulo 2: pedir sin fila (QR del mesón: pide y paga en el celular, comanda impresa, aviso de listo) | Programado en Metricool |
@@ -32,3 +35,5 @@
 > 2026-11-26: semana 06, primeros reels de 18-20 s con gancho de 3 s o menos y sin fundido inicial. El 30-11 y el 02-12 van a las 18:30 porque a las 12:30 ya hay publicación de la semana 05.
 
 > 2026-12-06: parte la serie «Amonita en historias»: reels animados que muestran el producto como una historia, desde el plan Free. Inspirada en un reel de la competencia (DeepPilot). Archivos en 2026/historias/.
+
+> 2026-12-10: semana 07. Sábado 12-12 cubierto por el capítulo 3 de historias, sin Trial Reel esta semana. El capítulo 2 (pedir sin fila, 08-12) es el reel con más alcance de la cuenta (165); el tema de la mesa se lleva al feed como carrusel del 14-12. Hay 4 reels del 09 y 10-12 (textos cortos con «Comenta DEMO» / «Comenta CARTA») que no salieron de este repo; no están registrados arriba.
