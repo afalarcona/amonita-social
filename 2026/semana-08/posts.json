@@ -1,0 +1,30 @@
+{
+ "post1_1": {
+  "html": "<h1>Diciembre llena el local. También lo desordena.</h1><div class=bar></div><p>4 cosas que ordenar antes del 24. →</p>",
+  "foot": "<span>Guía para locales</span><span>1/5</span>"
+ },
+ "post1_2": {
+  "html": "<h1 class=m><span class=k>1.</span> Los encargos, por escrito.</h1><div class=bar></div><p>Un encargo anotado en un papel suelto se pierde. Nombre, qué lleva y a qué hora lo retira, todo en un solo lugar.</p>",
+  "foot": "<span>Guía para locales</span><span>2/5</span>"
+ },
+ "post1_3": {
+  "html": "<h1 class=m><span class=k>2.</span> Una carta más corta.</h1><div class=bar></div><p>En los días peak, menos platos salen más rápido y con menos errores. Deja lo que más se vende.</p>",
+  "foot": "<span>Guía para locales</span><span>3/5</span>"
+ },
+ "post1_4": {
+  "html": "<h1 class=m><span class=k>3.</span> Tu horario, a la vista.</h1><div class=bar></div><p>Si el 24 y el 31 abres distinto, que se vea en tu Instagram y en Google. Cada llamada para preguntar también le quita tiempo a la cocina.</p>",
+  "foot": "<span>Guía para locales</span><span>4/5</span>"
+ },
+ "post1_5": {
+  "html": "<h1 class=m><span class=k>4.</span> Lo que se agotó, anotado.</h1><div class=bar></div><p>Lo que faltó el 24 es lo primero que hay que comprar para el 31.</p><div class=pill style='margin-top:60px'>Guarda esta guía</div>",
+  "foot": "<span>Guía para locales</span><span>5/5</span>"
+ },
+ "post2": {
+  "html": "<h1 class=m>Si la comanda se lee mal, el plato sale mal.</h1><div class=bar></div><p>En los días peak se escribe rápido y se lee peor. Con Amonita, el pedido llega <b>impreso a la cocina.</b></p><ol style='margin-top:44px'><li><span>→</span>Sin pasar pedidos a mano.</li><li><span>→</span>Web, WhatsApp, mesón y teléfono en el mismo panel.</li></ol>",
+  "foot": "<span>Amonita para locales</span><span>amonita.cl/locales</span>"
+ },
+ "post3": {
+  "html": "<h1 class=m>En enero, cambia una sola cosa.</h1><div class=bar></div><p>Si cambias todo a la vez, después no sabes qué funcionó.</p><ol style='margin-top:44px'><li><span>1</span>Elige lo que más te complica hoy.</li><li><span>2</span>Cámbialo y mídelo dos semanas.</li><li><span>3</span>Recién ahí, lo siguiente.</li></ol>",
+  "foot": "<span>Primera conversación sin costo</span><span>amonita.cl</span>"
+ }
+}
